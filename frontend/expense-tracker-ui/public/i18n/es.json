@@ -1,0 +1,42 @@
+{
+  "title": "Gestor de Tickets con IA",
+  "scanSection": {
+    "heading": "1. Escanear Ticket",
+    "analyzing": "Analizando ticket con Gemini...",
+    "previewAlt": "Vista previa del ticket"
+  },
+  "formSection": {
+    "heading": "2. Verificar y Guardar Gasto",
+    "merchant": "Comercio",
+    "merchantPlaceholder": "Ej. Mercadona",
+    "date": "Fecha",
+    "category": "Categoría",
+    "totalAmount": "Importe Total",
+    "taxAmount": "Impuestos (IVA)",
+    "currency": "Moneda",
+    "notes": "Notas",
+    "notesPlaceholder": "Detalles adicionales...",
+    "save": "Guardar Gasto",
+    "saving": "Guardando..."
+  },
+  "historySection": {
+    "heading": "Historial de Gastos",
+    "total": "Total",
+    "taxLabel": "IVA",
+    "empty": "Aún no hay gastos registrados."
+  },
+  "categories": {
+    "Food": "Comida",
+    "Parking": "Parking",
+    "Flight": "Vuelo",
+    "Hotel": "Hotel",
+    "Transport": "Transporte",
+    "Other": "Otros"
+  },
+  "errors": {
+    "load": "No se pudieron cargar los gastos. Revisa CORS y el puerto de la API.",
+    "scan": "Error al escanear el ticket.",
+    "save": "Error al guardar el gasto.",
+    "delete": "No se pudo eliminar el gasto."
+  }
+}

@@ -1,0 +1,97 @@
+<main class="container" *transloco="let t">
+  <header class="header">
+    <h1>{{ t('title') }}</h1>
+    <div class="lang-switch">
+      <button type="button" [class.active]="activeLang() === 'es'" (click)="switchLang('es')">ES</button>
+      <button type="button" [class.active]="activeLang() === 'en'" (click)="switchLang('en')">EN</button>
+    </div>
+  </header>
+
+  @if (errorKey(); as key) {
+    <div class="alert">{{ t(key) }}</div>
+  }
+
+  <section class="card">
+    <h2>{{ t('scanSection.heading') }}</h2>
+    <input type="file" accept="image/*" (change)="onFileSelected($event)" [disabled]="isScanning()" />
+
+    @if (isScanning()) {
+      <p class="loading">{{ t('scanSection.analyzing') }}</p>
+    }
+
+    @if (previewUrl()) {
+      <img [src]="previewUrl()" [alt]="t('scanSection.previewAlt')" class="preview" />
+    }
+  </section>
+
+  <section class="card">
+    <h2>{{ t('formSection.heading') }}</h2>
+    <form [formGroup]="expenseForm" (ngSubmit)="saveExpense()">
+      <label>{{ t('formSection.merchant') }}
+        <input type="text" formControlName="merchant" [placeholder]="t('formSection.merchantPlaceholder')" />
+      </label>
+
+      <div class="row">
+        <label>{{ t('formSection.date') }}
+          <input type="date" formControlName="date" />
+        </label>
+
+        <label>{{ t('formSection.category') }}
+          <select formControlName="category">
+            @for (cat of categories; track cat) {
+              <option [value]="cat">{{ t('categories.' + cat) }}</option>
+            }
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <label>{{ t('formSection.totalAmount') }}
+          <input type="number" step="0.01" formControlName="totalAmount" />
+        </label>
+
+        <label>{{ t('formSection.taxAmount') }}
+          <input type="number" step="0.01" formControlName="taxAmount" />
+        </label>
+
+        <label>{{ t('formSection.currency') }}
+          <input type="text" formControlName="currency" maxlength="3" />
+        </label>
+      </div>
+
+      <label>{{ t('formSection.notes') }}
+        <input type="text" formControlName="notes" [placeholder]="t('formSection.notesPlaceholder')" />
+      </label>
+
+      <button type="submit" [disabled]="expenseForm.invalid || isSaving()">
+        {{ isSaving() ? t('formSection.saving') : t('formSection.save') }}
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>{{ t('historySection.heading') }} ({{ t('historySection.total') }}: {{ totalSum() | number:'1.2-2' }} EUR)</h2>
+    @for (expense of expenses(); track expense.id) {
+      <div class="expense-item">
+        <div>
+          <strong>{{ expense.merchant }}</strong> — <span class="badge">{{ t('categories.' + expense.category) }}</span>
+          <small>({{ expense.date | date:'dd/MM/yyyy' }})</small>
+          @if (expense.notes) {
+            <div class="notes">{{ expense.notes }}</div>
+          }
+        </div>
+        <div class="amount-box">
+          <div>
+            <strong>{{ expense.totalAmount | number:'1.2-2' }} {{ expense.currency }}</strong>
+            @if (expense.taxAmount > 0) {
+              <small class="tax">({{ t('historySection.taxLabel') }}: {{ expense.taxAmount | number:'1.2-2' }})</small>
+            }
+          </div>
+          <button type="button" class="btn-delete" (click)="deleteExpense(expense.id)">X</button>
+        </div>
+      </div>
+    } @empty {
+      <p>{{ t('historySection.empty') }}</p>
+    }
+  </section>
+</main>

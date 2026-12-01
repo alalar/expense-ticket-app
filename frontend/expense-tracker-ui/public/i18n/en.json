@@ -1,0 +1,42 @@
+{
+  "title": "AI Receipt Tracker",
+  "scanSection": {
+    "heading": "1. Scan Receipt",
+    "analyzing": "Analyzing receipt with Gemini...",
+    "previewAlt": "Receipt preview"
+  },
+  "formSection": {
+    "heading": "2. Verify & Save Expense",
+    "merchant": "Merchant",
+    "merchantPlaceholder": "e.g. Walmart",
+    "date": "Date",
+    "category": "Category",
+    "totalAmount": "Total Amount",
+    "taxAmount": "Tax (VAT)",
+    "currency": "Currency",
+    "notes": "Notes",
+    "notesPlaceholder": "Additional details...",
+    "save": "Save Expense",
+    "saving": "Saving..."
+  },
+  "historySection": {
+    "heading": "Expense History",
+    "total": "Total",
+    "taxLabel": "Tax",
+    "empty": "No expenses recorded yet."
+  },
+  "categories": {
+    "Food": "Food",
+    "Parking": "Parking",
+    "Flight": "Flight",
+    "Hotel": "Hotel",
+    "Transport": "Transport",
+    "Other": "Other"
+  },
+  "errors": {
+    "load": "Could not load expenses. Check CORS and API port.",
+    "scan": "Error scanning receipt.",
+    "save": "Error saving expense.",
+    "delete": "Could not delete expense."
+  }
+}
