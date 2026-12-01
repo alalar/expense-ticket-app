@@ -1,0 +1,22 @@
+.container { max-width: 700px; margin: 2rem auto; font-family: system-ui, sans-serif; padding: 0 1rem; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.25rem; margin-bottom: 1.5rem; }
+form { display: grid; gap: 0.85rem; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; }
+label { display: flex; flex-direction: column; font-weight: 500; gap: 0.25rem; }
+input, select { padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px; font: inherit; }
+button { padding: 0.65rem; background: #2563eb; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+.preview { max-height: 220px; margin-top: 1rem; border-radius: 4px; border: 1px solid #cbd5e1; }
+.expense-item { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid #f1f5f9; }
+.amount-box { display: flex; align-items: center; gap: 0.75rem; text-align: right; }
+.badge { background: #e0e7ff; color: #3730a3; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.8rem; }
+.notes { font-size: 0.85rem; color: #64748b; margin-top: 0.2rem; }
+.tax { display: block; font-size: 0.75rem; color: #64748b; }
+.btn-delete { background: #dc2626; padding: 0.25rem 0.55rem; }
+.alert { background: #fee2e2; color: #991b1b; padding: 0.75rem; border-radius: 4px; margin-bottom: 1rem; }
+.loading { color: #2563eb; font-weight: 500; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.lang-switch { display: flex; gap: 0.35rem; }
+.lang-switch button { background: #e2e8f0; color: #1e293b; padding: 0.35rem 0.65rem; font-size: 0.85rem; }
+.lang-switch button.active { background: #2563eb; color: #fff; }
+
