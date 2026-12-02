@@ -9,13 +9,13 @@ public class GeminiReceiptScannerService(HttpClient httpClient, IConfiguration c
     private readonly string _apiKey = configuration["Gemini:ApiKey"] 
         ?? throw new InvalidOperationException("Gemini API Key is not configured.");
 
-    public async Task<ReceiptScanResult> ScanReceiptAsync(IFormFile imageFile)
+    public async Task<ReceiptScanResult> ScanReceiptAsync(IFormFile file, string lang = "es")
     {
-        // 1. Convertir la imagen a Base64
+        // 1. Convertir la imagen a Base64 (usando 'file' en lugar de 'imageFile')
         using var memoryStream = new MemoryStream();
-        await imageFile.CopyToAsync(memoryStream);
+        await file.CopyToAsync(memoryStream);
         var base64Image = Convert.ToBase64String(memoryStream.ToArray());
-        var mimeType = string.IsNullOrWhiteSpace(imageFile.ContentType) ? "image/jpeg" : imageFile.ContentType;
+        var mimeType = string.IsNullOrWhiteSpace(file.ContentType) ? "image/jpeg" : file.ContentType;
 
         var languageName = lang == "en" ? "English" : "Spanish";    
 
@@ -78,6 +78,11 @@ public class GeminiReceiptScannerService(HttpClient httpClient, IConfiguration c
             .GetString() ?? throw new Exception("Empty response from AI.");
 
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        return JsonSerializerDeserialize(extractedText, options);
+    }
+
+    private static ReceiptScanResult JsonSerializerDeserialize(string extractedText, JsonSerializerOptions options)
+    {
         return JsonSerializer.Deserialize<ReceiptScanResult>(extractedText, options)
             ?? throw new Exception("Failed to parse receipt JSON.");
     }
